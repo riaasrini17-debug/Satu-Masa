@@ -1,0 +1,410 @@
+
+/* SATUMASA - DETAIL UNDANGAN */
+
+.sm-detail-breadcrumb {
+    padding: 22px 0;
+    border-bottom: 1px solid var(--sm-border);
+    background: #fff;
+}
+
+.sm-detail-breadcrumb nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--sm-muted);
+}
+
+.sm-detail-breadcrumb a {
+    color: var(--sm-muted);
+}
+
+.sm-detail-breadcrumb a:hover,
+.sm-detail-breadcrumb strong {
+    color: var(--sm-primary);
+}
+
+.sm-detail-section {
+    padding: 65px 0 85px;
+}
+
+.sm-detail-visual {
+    padding: 25px;
+    border-radius: 20px;
+    background: var(--sm-background);
+    border: 1px solid var(--sm-border);
+}
+
+.sm-detail-cover {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 490px;
+    padding: 30px;
+    overflow: hidden;
+    text-align: center;
+    border-radius: 14px;
+}
+
+.sm-detail-cover::before {
+    content: "";
+    position: absolute;
+    width: 75%;
+    height: 115%;
+    border: 1px solid currentColor;
+    border-radius: 50% 50% 10px 10px;
+    opacity: .25;
+}
+
+.sm-detail-cover-inner {
+    position: relative;
+    z-index: 1;
+}
+
+.sm-detail-cover-inner > span {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.sm-detail-ornament {
+    margin: 28px 0 15px;
+    font-size: 37px;
+}
+
+.sm-detail-cover-inner h2 {
+    margin: 0;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(46px, 5vw, 75px);
+    font-weight: 500;
+}
+
+.sm-detail-line {
+    width: 70px;
+    height: 1px;
+    margin: 25px auto;
+    background: currentColor;
+    opacity: .5;
+}
+
+.sm-detail-cover-inner p {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.sm-detail-preview-note {
+    padding-top: 15px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--sm-muted);
+}
+
+.sm-detail-info h1 {
+    margin: 17px 0;
+    color: var(--sm-primary);
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(34px, 3.5vw, 47px);
+    font-weight: 600;
+}
+
+.sm-detail-description {
+    color: var(--sm-muted);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.sm-detail-price-box {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin: 27px 0;
+    padding: 20px 23px;
+    border-radius: 12px;
+    background: var(--sm-background);
+    border: 1px solid var(--sm-border);
+}
+
+.sm-detail-price-box small {
+    font-size: 12px;
+    color: var(--sm-muted);
+}
+
+.sm-detail-price-box strong {
+    font-size: 27px;
+    color: var(--sm-primary);
+}
+
+.sm-detail-price-box span {
+    font-size: 11px;
+    color: var(--sm-muted);
+}
+
+.sm-detail-info > h3 {
+    margin: 25px 0 17px;
+    color: var(--sm-primary);
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.sm-detail-features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.sm-detail-features div {
+    display: flex;
+    align-items: start;
+    gap: 9px;
+    font-size: 13px;
+    color: var(--sm-text);
+}
+
+.sm-detail-features div span {
+    color: #4C987E;
+    font-weight: 700;
+}
+
+.sm-detail-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 32px;
+}
+
+.sm-detail-helper {
+    margin-top: 16px;
+    font-size: 11px;
+    color: var(--sm-muted);
+    line-height: 1.7;
+}
+
+/* VISUAL VARIANTS */
+
+.sm-cover-floral {
+    background: linear-gradient(145deg, #F5DCE1, #FFF8F4);
+    color: #986A74;
+}
+
+.sm-cover-birthday {
+    background: linear-gradient(145deg, #DDEAFB, #F4F9FF);
+    color: #577FA9;
+}
+
+.sm-cover-graduation {
+    background: linear-gradient(145deg, #F3E7D1, #FFFBF2);
+    color: #A58A5F;
+}
+
+.sm-cover-engagement {
+    background: linear-gradient(145deg, #E4DDF4, #F8F4FE);
+    color: #806A9B;
+}
+
+.sm-cover-school {
+    background: linear-gradient(145deg, #DAEFE8, #F4FCF8);
+    color: #598E78;
+}
+
+.sm-cover-corporate {
+    background: linear-gradient(145deg, #CBDCF1, #E8F0FB);
+    color: #32547F;
+}
+
+/* PHONE PREVIEW */
+
+.sm-detail-preview-section {
+    padding: 80px 0;
+    background: var(--sm-background);
+}
+
+.sm-detail-preview-layout {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 85px;
+    max-width: 850px;
+    margin: auto;
+}
+
+.sm-detail-phone {
+    width: 260px;
+    flex: 0 0 260px;
+    padding: 11px;
+    border: 5px solid #233348;
+    border-radius: 35px;
+    background: #233348;
+    box-shadow: 0 25px 50px rgba(40, 75, 122, .16);
+}
+
+.sm-detail-phone-screen {
+    display: flex;
+    min-height: 435px;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    gap: 20px;
+    border-radius: 22px;
+    padding: 22px 15px;
+}
+
+.sm-detail-phone-screen > span {
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.sm-phone-symbol {
+    font-size: 44px;
+}
+
+.sm-detail-phone-screen h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 46px;
+    font-weight: 500;
+}
+
+.sm-detail-phone-screen p {
+    font-size: 13px;
+}
+
+.sm-detail-phone-screen small {
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.sm-detail-preview-copy {
+    max-width: 430px;
+}
+
+.sm-detail-preview-copy h2 {
+    margin: 18px 0;
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    color: var(--sm-primary);
+}
+
+.sm-detail-preview-copy > p {
+    color: var(--sm-muted);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.sm-detail-preview-points {
+    margin-top: 25px;
+}
+
+.sm-detail-preview-points p {
+    margin-bottom: 12px;
+    color: var(--sm-primary);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* ORDER */
+
+.sm-detail-order {
+    padding: 85px 0;
+}
+
+.sm-detail-order-box {
+    max-width: 780px;
+    margin: auto;
+}
+
+.sm-detail-order-box h2 {
+    margin: 20px 0;
+    color: var(--sm-primary);
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(29px, 3vw, 40px);
+}
+
+.sm-detail-order-box > p {
+    max-width: 550px;
+    margin: 0 auto;
+    color: var(--sm-muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.sm-detail-selected {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    max-width: 350px;
+    margin: 24px auto;
+    padding: 17px;
+    border-radius: 12px;
+    background: var(--sm-background);
+    border: 1px solid var(--sm-border);
+}
+
+.sm-detail-selected span {
+    color: var(--sm-muted);
+    font-size: 12px;
+}
+
+.sm-detail-selected strong {
+    color: var(--sm-primary);
+    font-size: 17px;
+}
+
+@media (max-width: 767.98px) {
+    .sm-detail-section {
+        padding: 40px 0 60px;
+    }
+
+    .sm-detail-visual {
+        padding: 15px;
+    }
+
+    .sm-detail-cover {
+        min-height: 370px;
+    }
+
+    .sm-detail-info h1 {
+        font-size: 34px;
+    }
+
+    .sm-detail-features {
+        grid-template-columns: 1fr;
+    }
+
+    .sm-detail-actions {
+        flex-direction: column;
+    }
+
+    .sm-detail-actions .sm-btn {
+        width: 100%;
+    }
+
+    .sm-detail-preview-section {
+        padding: 60px 0;
+    }
+
+    .sm-detail-preview-layout {
+        flex-direction: column;
+        gap: 40px;
+        text-align: center;
+    }
+
+    .sm-detail-phone {
+        flex: none;
+        width: 235px;
+    }
+
+    .sm-detail-phone-screen {
+        min-height: 390px;
+    }
+
+    .sm-detail-preview-copy h2 {
+        font-size: 30px;
+    }
+
+    .sm-detail-order {
+        padding: 60px 0;
+    }
+}

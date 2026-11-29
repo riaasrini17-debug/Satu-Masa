@@ -1,0 +1,340 @@
+/* ===========================================================
+   SATUMASA | KATALOG UNDANGAN DIGITAL — DESAIN PASTEL 2026
+   CSS ini sengaja dibatasi pada .sm-catalog-page dan modalnya.
+   Tidak mengubah CSS Home, navbar, footer, atau photobooth.
+   =========================================================== */
+
+.sm-catalog-page {
+    --cat-navy: #123b77;
+    --cat-orange: #ed6946;
+    --cat-muted: #62758e;
+    --cat-border: #dce6f3;
+    --cat-peach: #fff1eb;
+    --cat-blue: #ebf3ff;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--cat-navy);
+    background: #fff;
+}
+.sm-catalog-page a { text-decoration: none; }
+.sm-catalog-page button, .sm-catalog-page input { font-family: inherit; }
+.sm-catalog-page h1, .sm-catalog-page h2, .sm-catalog-page h3 { letter-spacing: -.025em; }
+.sm-catalog-page section[id], .sm-catalog-consult { scroll-margin-top: 96px; }
+
+/* HERO: kiri copy, kanan 3 mockup undangan dari referensi */
+.sm-catalog-hero {
+    overflow: hidden;
+    background: radial-gradient(ellipse at 75% 43%, rgba(255,225,219,.72) 0, transparent 40%),
+                linear-gradient(113deg, #fffdfd 0%, #fff6f8 57%, #fffaf9 100%);
+    border-bottom-left-radius: 48% 4%;
+    border-bottom-right-radius: 48% 4%;
+}
+.sm-catalog-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr);
+    gap: 20px;
+    align-items: center;
+    padding-top: 30px;
+    padding-bottom: 35px;
+}
+.sm-catalog-pill {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    min-height: 23px;
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 10px;
+    font-weight: 800;
+    line-height: 1.25;
+    background: #ffede6;
+    color: #764233;
+}
+.sm-catalog-pill i { color: var(--cat-orange); font-size: 11px; }
+.sm-catalog-hero-copy h1 {
+    max-width: 560px;
+    margin: 13px 0 13px;
+    color: var(--cat-navy);
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(31px, 3vw, 43px);
+    line-height: 1.2;
+    font-weight: 700;
+}
+.sm-catalog-hero-copy h1 span { color: #e66342; }
+.sm-catalog-hero-copy > p {
+    max-width: 480px;
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.72;
+    color: #3a5474;
+}
+.sm-catalog-hero-actions { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 20px; }
+.sm-catalog-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 39px;
+    padding: 9px 17px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 800;
+    line-height: 1.25;
+    text-decoration: none;
+    transition: background .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+.sm-catalog-button:hover { transform: translateY(-2px); }
+.sm-catalog-button-accent { background: #ed6d49; color: #fff; box-shadow: 0 7px 18px rgba(232,112,79,.14); }
+.sm-catalog-button-accent:hover { color: #fff; background: #d85837; }
+.sm-catalog-button-outline { background: #fff; color: var(--cat-navy); border-color: #6f92c2; }
+.sm-catalog-button-outline:hover { color: var(--cat-navy); background: #f1f7ff; }
+.sm-catalog-button-navy { color: #fff; background: #063c7e; }
+.sm-catalog-button-navy:hover { color: #fff; background: #002b5b; }
+.sm-catalog-hero-visual { display: flex; align-items: center; justify-content: center; }
+.sm-catalog-hero-visual img { display: block; width: 100%; max-width: 575px; height: auto; mix-blend-mode: multiply; }
+
+/* Empat keunggulan kecil di bawah hero */
+.sm-catalog-benefit-strip { padding: 16px 0 5px; }
+.sm-catalog-mini-features {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0,1fr));
+    gap: 0;
+    border-radius: 28px;
+    padding: 13px 12px;
+    background: linear-gradient(90deg, #fff7f4, #fff9f9 52%, #fff3f1);
+}
+.sm-catalog-mini-feature {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    padding: 0 16px;
+}
+.sm-catalog-mini-feature + .sm-catalog-mini-feature { border-left: 1px solid #e8dfe0; }
+.sm-catalog-mini-feature > span,
+.sm-catalog-value-item > span {
+    display: grid; place-items: center;
+    width: 43px; height: 43px; flex: 0 0 43px;
+    border-radius: 50%;
+    background: #fff0e9;
+    color: var(--cat-orange);
+    font-size: 19px;
+}
+.sm-catalog-mini-feature strong { display: block; font-size: 11.8px; font-weight: 800; line-height: 1.35; }
+.sm-catalog-mini-feature small { display: block; font-size: 10.5px; color: var(--cat-muted); line-height: 1.4; margin-top: 2px; }
+
+/* Search penuh dan filter terpusat */
+.sm-catalog-section { padding: 19px 0 35px; }
+.sm-catalog-toolbar { margin-bottom: 18px; }
+.sm-catalog-search {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    width: 100%;
+    min-height: 45px;
+    padding: 0 17px;
+    border: 1px solid #cbdcf1;
+    border-radius: 999px;
+    background: white;
+    color: #285584;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+.sm-catalog-search:focus-within { border-color: #7095c9; box-shadow: 0 0 0 4px rgba(113,157,212,.1); }
+.sm-catalog-search > i { font-size: 17px; }
+.sm-catalog-search input {
+    flex: 1; width: 100%; min-width: 0; height: 43px;
+    border: 0; outline: 0; background: transparent;
+    color: var(--cat-navy); font-size: 12px;
+}
+.sm-catalog-search input::placeholder { color: #66809e; opacity: 1; }
+.sm-catalog-filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+.sm-filter-btn {
+    min-height: 29px;
+    padding: 6px 15px;
+    border-radius: 999px;
+    border: 1px solid #d0ddec;
+    background: white;
+    color: #244972;
+    cursor: pointer;
+    font-size: 10.5px;
+    font-weight: 750;
+    line-height: 1.2;
+    white-space: nowrap;
+    transition: .18s ease;
+}
+.sm-filter-btn:hover { background: #f0f6ff; border-color: #a9c0e0; }
+.sm-filter-btn.active { background: #043a7c; border-color: #043a7c; color: #fff; box-shadow: 0 5px 9px rgba(4,58,124,.12); }
+.sm-catalog-result { display:flex; justify-content:space-between; align-items:center; gap:14px; margin-bottom:14px; }
+.sm-catalog-result h2 { margin:0; color:var(--cat-navy); font:700 22px/1.2 'Playfair Display',Georgia,serif; }
+.sm-catalog-result span { color: #718099; font-size: 11px; }
+
+/* 5 kolom desktop, 3 tablet, 2 HP */
+.sm-catalog-grid { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 12px; }
+.sm-catalog-item { min-width: 0; }
+.sm-catalog-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 7px;
+    overflow: hidden;
+    border: 1px solid #dbe3f0;
+    border-radius: 12px;
+    background: #fff;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+.sm-catalog-card:hover { transform: translateY(-3px); box-shadow: 0 9px 24px rgba(29,60,101,.08); }
+.sm-catalog-cover { overflow:hidden; border-radius: 8px; width:100%; aspect-ratio: 8/5; background:#f6f2f2; }
+.sm-catalog-cover img { display: block; width:100%; height:100%; object-fit:cover; }
+.sm-catalog-card-body { display:flex; flex-direction:column; flex:1; padding: 10px 5px 3px; }
+.sm-catalog-category { color:#7b8492; font-size: 9px; line-height:1.3; }
+.sm-catalog-card-body h3 { margin:4px 0 5px; color:var(--cat-navy); font-size:12.5px; font-weight:800; line-height:1.3; }
+.sm-catalog-price { margin:0 0 12px; color:#083972; font-size:12px; font-weight:800; }
+.sm-catalog-actions { display:grid; grid-template-columns: 1fr 1fr; gap:6px; margin-top:auto; }
+.sm-catalog-preview-btn, .sm-catalog-order-btn {
+    display:flex; align-items:center; justify-content:center;
+    min-height:30px; min-width:0;
+    padding:6px 4px; border-radius:6px;
+    font-size:10px; font-weight:800; line-height:1;
+    cursor:pointer;
+}
+.sm-catalog-preview-btn { background:#fff; border:1px solid #a9bfdc; color:var(--cat-navy); }
+.sm-catalog-preview-btn:hover { background: #f1f6ff; }
+.sm-catalog-order-btn { background:#0a3a7c; border:1px solid #0a3a7c; color:#fff; }
+.sm-catalog-order-btn:hover { background:#032f65; color:#fff; }
+.sm-catalog-empty { text-align:center; padding: 38px 12px; }
+.sm-catalog-empty i { font-size:28px; color:var(--cat-orange); }
+.sm-catalog-empty h3 { margin:9px 0 5px; font-size:18px; font-weight:800; }
+.sm-catalog-empty p { color:var(--cat-muted); font-size:12px; }
+.sm-catalog-demo-note { font-size:10px; text-align:center; margin:17px 0 0; color:#8e98a7; }
+
+/* Keunggulan, langkah, dan banner konsultasi */
+.sm-catalog-value { padding: 24px 0 15px; }
+.sm-catalog-heading { text-align:center; margin:0 auto 19px; }
+.sm-catalog-heading h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(22px, 2.6vw, 30px);
+    line-height:1.24;
+    font-weight:700;
+    margin:9px 0 0;
+    color:var(--cat-navy);
+}
+.sm-catalog-heading h2 em { color:#e76644; font-style:normal; }
+.sm-catalog-values-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:0; }
+.sm-catalog-value-item { display:flex; gap:11px; align-items:center; padding:7px 15px; }
+.sm-catalog-value-item + .sm-catalog-value-item { border-left:1px solid #e2e5ec; }
+.sm-catalog-value-item > span { width:42px; height:42px; flex-basis:42px; }
+.sm-catalog-value-item h3 { margin:0 0 3px; font-size:11.5px; font-weight:800; line-height:1.35; color:#0c3976; }
+.sm-catalog-value-item p { margin:0; font-size:10.5px; line-height:1.4; color:#556b87; }
+.sm-catalog-how { padding: 22px 0 25px; background: #fff; }
+.sm-catalog-how-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0; }
+.sm-how-card {
+    display:flex; gap:12px; align-items:center;
+    min-height:84px;
+    padding:13px;
+    background:#fffdfd;
+    border:1px solid #f4e7e3;
+    border-radius:18px;
+}
+.sm-how-card + .sm-how-card { margin-left:-1px; }
+.sm-how-icon { position:relative; width:46px; height:46px; flex:0 0 46px; display:grid; place-items:center; color:#ef6b44; background:#fff0e9; border-radius:50%; font-size:21px; }
+.sm-how-icon small { position:absolute; top:-7px; right:-6px; display:grid; place-items:center; width:20px; height:20px; border-radius:50%; background:#f36b42; color:white; font-size:10px; font-weight:800; }
+.sm-how-card h3 { margin:0 0 5px; color:var(--cat-navy); font-size:12px; font-weight:800; }
+.sm-how-card p { margin:0; color:#46617f; font-size:10.8px; line-height:1.5; }
+.sm-catalog-consult-wrap { padding: 15px 0 45px; }
+.sm-catalog-consult {
+    display:grid;
+    grid-template-columns: 41% 59%;
+    align-items:center;
+    gap:0;
+    overflow:hidden;
+    min-height:188px;
+    border-radius:48px;
+    background: linear-gradient(105deg,#fff0f4,#fffafa 53%,#fff1e9);
+}
+.sm-catalog-consult > img { display:block; width:100%; height:190px; object-fit:cover; object-position:center; mix-blend-mode:multiply; }
+.sm-catalog-consult-copy { padding:20px 32px 20px 10px; }
+.sm-catalog-consult-copy h2 { max-width:550px; margin:0 0 9px; font:700 clamp(21px,2.2vw,28px)/1.22 'Playfair Display',Georgia,serif; color:var(--cat-navy); }
+.sm-catalog-consult-copy p { max-width:550px; margin:0 0 16px; font-size:12px; line-height:1.6; color:#375576; }
+.sm-catalog-consult-copy .sm-catalog-button { min-width:198px; }
+.sm-catalog-button-disabled { cursor:not-allowed; opacity:.72; }
+.sm-catalog-button-disabled:hover { transform:none; }
+.sm-catalog-wa-note { display:block; margin-top:6px; font-size:10px; color:#66798c; }
+
+/* Modal ilustrasi (bukan undangan interaktif) */
+.sm-preview-modal { border:0; border-radius:16px; overflow:hidden; }
+.sm-preview-modal .modal-title { color:#113a77; font-weight:800; }
+.sm-preview-modal .modal-header { border-color:#e4e9f3; }
+.sm-modal-cover { margin:auto; width:min(100%,390px); overflow:hidden; border-radius:12px; background:#f5ebef; }
+.sm-modal-cover img { display:block; width:100%; height:auto; }
+.sm-preview-note { font-size:12px; color:#6b7890; line-height:1.6; margin:15px auto 13px; max-width:360px; }
+.sm-preview-modal .sm-catalog-button { margin-bottom:3px; }
+
+@media (max-width: 1100px) {
+    .sm-catalog-mini-feature { gap:8px; padding:0 10px; }
+    .sm-catalog-value-item { padding:6px 8px; gap:8px; }
+    .sm-catalog-value-item h3 { font-size:10.8px; }
+    .sm-catalog-hero-grid { gap:10px; }
+}
+@media (max-width: 899.98px) {
+    .sm-catalog-hero-grid { grid-template-columns:1fr 1fr; }
+    .sm-catalog-hero-copy h1 { font-size:32px; }
+    .sm-catalog-mini-features { grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:11px; }
+    .sm-catalog-mini-feature:nth-child(3) { border-left:0; }
+    .sm-catalog-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    .sm-catalog-values-grid { grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:14px; }
+    .sm-catalog-value-item:nth-child(3) { border-left:0; }
+}
+@media (max-width: 650px) {
+    .sm-catalog-hero { border-radius:0 0 24px 24px; }
+    .sm-catalog-hero-grid { grid-template-columns:1fr; gap:5px; padding-top:27px; padding-bottom:23px; }
+    .sm-catalog-hero-copy { text-align:center; }
+    .sm-catalog-hero-copy h1 { font-size:31px; margin:12px auto; }
+    .sm-catalog-hero-copy > p { margin:0 auto; font-size:12.7px; }
+    .sm-catalog-hero-actions { justify-content:center; gap:8px; margin-top:17px; }
+    .sm-catalog-button { padding:9px 12px; font-size:10.7px; min-height:38px; }
+    .sm-catalog-hero-visual img { width:min(100%,450px); }
+    .sm-catalog-benefit-strip { padding-top:13px; }
+    .sm-catalog-mini-features { padding:13px 7px; border-radius:19px; }
+    .sm-catalog-mini-feature > span { width:34px; height:34px; flex-basis:34px; font-size:16px; }
+    .sm-catalog-mini-feature strong { font-size:10.2px; }
+    .sm-catalog-mini-feature small { font-size:9px; }
+    .sm-catalog-section { padding:19px 0 25px; }
+    .sm-catalog-search { min-height:43px; }
+    .sm-catalog-filters { justify-content:flex-start; flex-wrap:nowrap; overflow-x:auto; gap:7px; margin-bottom:21px; padding-bottom:8px; scrollbar-width:thin; }
+    .sm-filter-btn { padding:7px 12px; flex:0 0 auto; }
+    .sm-catalog-result h2 { font-size:20px; }
+    .sm-catalog-result span { font-size:10px; }
+    .sm-catalog-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
+    .sm-catalog-card { padding:5px; }
+    .sm-catalog-card-body { padding:8px 4px 3px; }
+    .sm-catalog-card-body h3 { font-size:11.5px; }
+    .sm-catalog-price { font-size:11px; margin-bottom:9px; }
+    .sm-catalog-actions { gap:5px; }
+    .sm-catalog-preview-btn,.sm-catalog-order-btn { min-height:29px; font-size:9.5px; }
+    .sm-catalog-value { padding:24px 0 13px; }
+    .sm-catalog-heading h2 { font-size:24px; }
+    .sm-catalog-values-grid { row-gap:11px; }
+    .sm-catalog-value-item { align-items:flex-start; padding:5px; gap:7px; }
+    .sm-catalog-value-item > span { width:32px; height:32px; flex-basis:32px; font-size:15px; }
+    .sm-catalog-value-item h3 { font-size:10.5px; }
+    .sm-catalog-value-item p { font-size:10px; }
+    .sm-catalog-how-grid { grid-template-columns:1fr; gap:9px; }
+    .sm-how-card + .sm-how-card { margin-left:0; }
+    .sm-catalog-how { padding-bottom:15px; }
+    .sm-catalog-consult-wrap { padding-bottom:33px; }
+    .sm-catalog-consult { grid-template-columns:1fr; text-align:center; border-radius:24px; }
+    .sm-catalog-consult > img { height:175px; width:100%; object-fit:contain; }
+    .sm-catalog-consult-copy { padding:0 20px 26px; }
+    .sm-catalog-consult-copy h2 { font-size:23px; }
+    .sm-catalog-consult-copy p { font-size:11.7px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .sm-catalog-button,.sm-catalog-card,.sm-filter-btn { transition:none; }
+}
