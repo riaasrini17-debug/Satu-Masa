@@ -21,34 +21,34 @@
     <section class="sm-catalog-hero" aria-labelledby="smCatalogTitle">
         <div class="container sm-container sm-catalog-hero-grid">
             <div class="sm-catalog-hero-copy">
-                <span class="sm-catalog-pill"><i class="bi bi-stars" aria-hidden="true"></i> Koleksi Undangan Digital</span>
-                <h1 id="smCatalogTitle">Temukan Undangan Digital <span>untuk Momen Spesialmu</span></h1>
-                <p>Pilih template undangan yang elegan, praktis, dan bisa disesuaikan dengan tema acaramu. Bagikan momen bahagiamu dengan cara yang lebih modern dan berkesan.</p>
+                <nav class="sm-catalog-breadcrumb" aria-label="Breadcrumb"><a href="{{ url('/') }}">Home</a> <i class="bi bi-chevron-right"></i> Undangan Digital</nav>
+                <span class="sm-catalog-pill">UNDANGAN DIGITAL</span>
+                <h1 id="smCatalogTitle">Undangan Digital<br>Elegan, Praktis, dan<br>Sesuai Gayamu <span>♡</span></h1>
+                <p>Buat <strong>undangan online</strong> untuk berbagai acara seperti pernikahan, ulang tahun, wisuda, lamaran, hingga acara perusahaan. Desain modern, fitur lengkap, dan bisa dibagikan dengan mudah.</p>
                 <div class="sm-catalog-hero-actions">
                     <a class="sm-catalog-button sm-catalog-button-accent" href="#template-undangan">
-                        <i class="bi bi-grid" aria-hidden="true"></i> Jelajahi Template <span aria-hidden="true">→</span>
+                        Lihat Template <i class="bi bi-chevron-right"></i>
                     </a>
-                    <a class="sm-catalog-button sm-catalog-button-outline" href="#konsultasi-undangan">
-                        <i class="bi bi-chat-dots" aria-hidden="true"></i> Konsultasi Desain
+                    <a class="sm-catalog-button sm-catalog-button-outline" href="{{ $waLink ?? '#konsultasi-undangan' }}">
+                        <i class="bi bi-whatsapp" aria-hidden="true"></i> Konsultasi Gratis
                     </a>
                 </div>
             </div>
             <div class="sm-catalog-hero-visual">
-                <img src="{{ asset('image/undangan/hero-koleksi.webp') }}"
-                     alt="Contoh undangan floral, ulang tahun, dan wisuda pada smartphone"
+                <img src="{{ asset('image/undangan/hero-blue.webp') }}"
+                     alt="Contoh undangan floral biru dan detail acara"
                      width="970" height="510" fetchpriority="high">
             </div>
         </div>
     </section>
 
-    {{-- 2. KELEBIHAN CEPAT --}}
-    <section class="sm-catalog-benefit-strip" aria-label="Keunggulan undangan SatuMasa">
+    <section class="sm-catalog-benefit-strip" aria-labelledby="smValueHeading">
         <div class="container sm-container">
+            <div class="sm-catalog-heading"><h2 id="smValueHeading">Fitur Unggulan Undangan Digital</h2><p>Lengkap dan interaktif untuk membuat momen spesialmu lebih berkesan.</p></div>
             <div class="sm-catalog-mini-features">
-                <div class="sm-catalog-mini-feature"><span><i class="bi bi-layers"></i></span><div><strong>{{ count($templates) }} Pilihan Template</strong><small>Beragam tema acara</small></div></div>
-                <div class="sm-catalog-mini-feature"><span><i class="bi bi-pencil-square"></i></span><div><strong>Bisa Custom Desain</strong><small>Sesuai kebutuhanmu</small></div></div>
-                <div class="sm-catalog-mini-feature"><span><i class="bi bi-lightning-charge"></i></span><div><strong>Alur Praktis</strong><small>Mudah memilih dan konsultasi</small></div></div>
-                <div class="sm-catalog-mini-feature"><span><i class="bi bi-share"></i></span><div><strong>Mudah Dibagikan</strong><small>Melalui link undangan</small></div></div>
+                @foreach ([['palette','Desain Elegan & Kekinian'],['music-note-beamed','Request Lagu'],['qr-code','QR Check-In Tamu'],['sliders','Status Acara'],['printer','Cetak Undangan'],['pencil','Custom Desain']] as [$icon,$label])
+                    <div class="sm-catalog-mini-feature"><i class="bi bi-{{ $icon }}" aria-hidden="true"></i><strong>{{ $label }}</strong></div>
+                @endforeach
             </div>
         </div>
     </section>
@@ -56,28 +56,17 @@
     {{-- 3. PENCARIAN DAN KATALOG --}}
     <section class="sm-catalog-section" id="template-undangan" aria-labelledby="smTemplateHeading">
         <div class="container sm-container">
+            <div class="sm-catalog-heading"><h2 id="smTemplateHeading">Pilih Template Undangan</h2><p>Temukan berbagai pilihan template sesuai tema acaramu.</p></div>
             <div class="sm-catalog-toolbar">
-                <label class="sm-catalog-search" for="smSearchTemplate">
-                    <i class="bi bi-search" aria-hidden="true"></i>
-                    <input type="search" id="smSearchTemplate" placeholder="Cari nama template undangan..." autocomplete="off" aria-label="Cari nama template undangan">
-                </label>
+                <div class="sm-catalog-filters" role="group" aria-label="Filter kategori undangan">
+                    @foreach (['semua'=>'Semua','pernikahan'=>'Pernikahan','ulang-tahun'=>'Ulang Tahun','wisuda'=>'Wisuda','sekolah'=>'Acara Sekolah','corporate'=>'Corporate','lamaran'=>'Lamaran'] as $key=>$label)
+                        <button type="button" class="sm-filter-btn {{ $key === 'semua' ? 'active' : '' }}" data-category="{{ $key }}" aria-pressed="{{ $key === 'semua' ? 'true' : 'false' }}">{{ $label }}</button>
+                    @endforeach
+                </div>
+                <label class="sm-catalog-search" for="smSearchTemplate"><i class="bi bi-search"></i><input type="search" id="smSearchTemplate" placeholder="Cari template..." autocomplete="off"></label>
+                <select id="smCatalogSort" aria-label="Urutkan template"><option value="default">Urutkan: Default</option><option value="low">Harga terendah</option><option value="high">Harga tertinggi</option><option value="name">Nama A–Z</option></select>
             </div>
-
-            <div class="sm-catalog-filters" role="group" aria-label="Filter kategori undangan">
-                <button type="button" class="sm-filter-btn active" data-category="semua" aria-pressed="true">Semua</button>
-                <button type="button" class="sm-filter-btn" data-category="pernikahan" aria-pressed="false">Pernikahan</button>
-                <button type="button" class="sm-filter-btn" data-category="ulang-tahun" aria-pressed="false">Ulang Tahun</button>
-                <button type="button" class="sm-filter-btn" data-category="wisuda" aria-pressed="false">Wisuda</button>
-                <button type="button" class="sm-filter-btn" data-category="lamaran" aria-pressed="false">Lamaran</button>
-                <button type="button" class="sm-filter-btn" data-category="sekolah" aria-pressed="false">Sekolah</button>
-                <button type="button" class="sm-filter-btn" data-category="corporate" aria-pressed="false">Corporate</button>
-            </div>
-
-            <div class="sm-catalog-result">
-                <h2 id="smTemplateHeading">Jelajahi Template</h2>
-                <span id="smTemplateCount" role="status" aria-live="polite">{{ count($templates) }} template ditemukan</span>
-            </div>
-
+            <span id="smTemplateCount" class="sm-catalog-count" role="status" aria-live="polite">{{ count($templates) }} template ditemukan</span>
             <div class="sm-catalog-grid" id="smCatalogGrid">
                 @foreach($templates as $template)
                     <div class="sm-catalog-item"
@@ -85,28 +74,14 @@
                          data-name="{{ mb_strtolower($template['name']) }}"
                          data-price="{{ $template['price'] }}">
                         <article class="sm-catalog-card">
-                            <div class="sm-catalog-cover">
+                            <a class="sm-catalog-cover" href="{{ route('undangan.detail', $template['id']) }}">
                                 <img src="{{ asset('image/undangan/' . $template['image']) }}"
                                      alt="Desain {{ $template['name'] }} untuk {{ $template['category'] }}"
                                      width="480" height="300" loading="lazy">
-                            </div>
+                            </a>
                             <div class="sm-catalog-card-body">
-                                <span class="sm-catalog-category">{{ $template['category'] }}</span>
-                                <h3>{{ $template['name'] }}</h3>
-                                <div class="sm-catalog-price">Rp {{ number_format($template['price'], 0, ',', '.') }}</div>
-                                <div class="sm-catalog-actions">
-                                    <button type="button" class="sm-catalog-preview-btn"
-                                            data-bs-toggle="modal" data-bs-target="#smTemplatePreview"
-                                            data-template="{{ $template['name'] }}"
-                                            data-image="{{ asset('image/undangan/' . $template['image']) }}"
-                                            data-label="{{ $template['label'] }}"
-                                            data-code="{{ $template['code'] }}"
-                                            data-style="{{ $template['style'] }}"
-                                            data-detail-url="{{ route('undangan.detail', $template['id']) }}">
-                                        Preview
-                                    </button>
-                                    <a href="{{ route('undangan.detail', $template['id']) }}" class="sm-catalog-order-btn">Pilih</a>
-                                </div>
+                                <div><h3>{{ $template['name'] }}</h3><div class="sm-catalog-price">Rp {{ number_format($template['price'], 0, ',', '.') }}</div></div>
+                                <a href="{{ route('undangan.detail', $template['id']) }}" class="sm-catalog-detail" aria-label="Lihat detail {{ $template['name'] }}"><i class="bi bi-chevron-right"></i></a>
                             </div>
                         </article>
                     </div>
@@ -119,23 +94,8 @@
                 <p>Coba cari nama atau pilih kategori lain.</p>
                 <button type="button" id="smResetSearch" class="sm-catalog-button sm-catalog-button-outline">Lihat Semua Template</button>
             </div>
+            <button type="button" id="smShowAll" class="sm-catalog-button sm-catalog-button-outline">Lihat Semua Template <i class="bi bi-chevron-right"></i></button>
             <p class="sm-catalog-demo-note">Koleksi dan harga saat ini merupakan contoh tampilan pengembangan SatuMasa.</p>
-        </div>
-    </section>
-
-    {{-- 4. KEUNGGULAN UNDANGAN DIGITAL --}}
-    <section class="sm-catalog-value" aria-labelledby="smValueHeading">
-        <div class="container sm-container">
-            <div class="sm-catalog-heading">
-                <span class="sm-catalog-pill">Keunggulan Undangan Digital</span>
-                <h2 id="smValueHeading">Kenapa Pilih Undangan Digital <em>di SatuMasa?</em></h2>
-            </div>
-            <div class="sm-catalog-values-grid">
-                <div class="sm-catalog-value-item"><span><i class="bi bi-gem"></i></span><div><h3>Desain Elegan &amp; Modern</h3><p>Tampilan menarik dan beragam tema.</p></div></div>
-                <div class="sm-catalog-value-item"><span><i class="bi bi-share"></i></span><div><h3>Mudah Dibagikan</h3><p>Cukup dengan link undangan.</p></div></div>
-                <div class="sm-catalog-value-item"><span><i class="bi bi-calendar-event"></i></span><div><h3>Informasi Lengkap</h3><p>Detail acara dan lokasi tersedia.</p></div></div>
-                <div class="sm-catalog-value-item"><span><i class="bi bi-sliders"></i></span><div><h3>Bisa Custom Tema</h3><p>Sesuaikan desain dengan acaramu.</p></div></div>
-            </div>
         </div>
     </section>
 
@@ -143,13 +103,12 @@
     <section class="sm-catalog-how" id="cara-pesan" aria-labelledby="smHowHeading">
         <div class="container sm-container">
             <div class="sm-catalog-heading">
-                <span class="sm-catalog-pill">Cara Pemesanan</span>
-                <h2 id="smHowHeading">Dapatkan Undanganmu dalam <em>3 Langkah Mudah</em></h2>
+                <h2 id="smHowHeading">Cara Pesan Undangan Digital</h2><p>Proses pemesanan yang mudah, cepat, dan praktis.</p>
             </div>
             <div class="sm-catalog-how-grid">
-                <div class="sm-how-card"><span class="sm-how-icon"><i class="bi bi-cursor"></i><small>1</small></span><div><h3>Pilih Template</h3><p>Jelajahi dan tentukan desain favoritmu.</p></div></div>
-                <div class="sm-how-card"><span class="sm-how-icon"><i class="bi bi-pencil-square"></i><small>2</small></span><div><h3>Kirim Detail Acara</h3><p>Isi informasi acara dan permintaan desain.</p></div></div>
-                <div class="sm-how-card"><span class="sm-how-icon"><i class="bi bi-check-circle"></i><small>3</small></span><div><h3>Undangan Siap Dibagikan</h3><p>Setelah selesai dibuat, bagikan ke tamu undangan.</p></div></div>
+                @foreach ([['cursor','Pilih Template','Tentukan desain yang kamu suka.'],['card-list','Isi Detail Acara','Lengkapi data acara, seperti nama, tanggal, lokasi, dll.'],['credit-card','Lakukan Pembayaran','Selesaikan pembayaran sesuai paket yang dipilih.'],['send','Undangan Siap Dibagikan','Undangan digitalmu akan dibuat dan siap dibagikan ke tamu.']] as $i=>[$icon,$title,$desc])
+                    <div class="sm-how-card"><span class="sm-how-icon"><small>{{ $i+1 }}</small><i class="bi bi-{{ $icon }}"></i></span><h3>{{ $title }}</h3><p>{{ $desc }}</p></div>
+                @endforeach
             </div>
         </div>
     </section>
@@ -158,18 +117,16 @@
     <section class="sm-catalog-consult-wrap" aria-labelledby="smConsultHeading">
         <div class="container sm-container">
             <div class="sm-catalog-consult" id="konsultasi-undangan">
-                <img src="{{ asset('image/undangan/banner-undangan.webp') }}" width="700" height="406"
-                     alt="Inspirasi undangan digital untuk konsultasi desain" loading="lazy">
-                <div class="sm-catalog-consult-copy">
-                    <h2 id="smConsultHeading">Belum Menemukan Desain yang Cocok?</h2>
-                    <p>Konsultasikan kebutuhan undangan digitalmu bersama tim SatuMasa. Kami siap membantu membahas desain sesuai keinginanmu.</p>
+                <i class="bi bi-envelope-paper-heart sm-consult-icon" aria-hidden="true"></i>
+                <div class="sm-catalog-consult-copy"><h2 id="smConsultHeading">Siap Membuat Undangan Digitalmu?</h2><p>Pilih template, sesuaikan dengan kebutuhanmu, dan rayakan momen spesial dengan cara yang lebih modern!</p></div>
+                <div class="sm-consult-action">
                     @if($waLink)
                         <a class="sm-catalog-button sm-catalog-button-navy" href="{{ $waLink }}" target="_blank" rel="noopener noreferrer">
-                            <i class="bi bi-whatsapp" aria-hidden="true"></i> Konsultasi Sekarang
+                            <i class="bi bi-whatsapp" aria-hidden="true"></i> Konsultasi Gratis Sekarang
                         </a>
                     @else
                         <span class="sm-catalog-button sm-catalog-button-navy sm-catalog-button-disabled" aria-disabled="true" title="Nomor WhatsApp resmi belum diatur">
-                            <i class="bi bi-whatsapp" aria-hidden="true"></i> Konsultasi Sekarang
+                            <i class="bi bi-whatsapp" aria-hidden="true"></i> Konsultasi Gratis Sekarang
                         </span>
                         <small class="sm-catalog-wa-note">Nomor WhatsApp resmi belum diatur.</small>
                     @endif
@@ -180,24 +137,6 @@
 
 </div>
 
-{{-- MODAL PREVIEW tetap kompatibel dengan tombol dan JS --}}
-<div class="modal fade" id="smTemplatePreview" tabindex="-1" aria-labelledby="smPreviewTitle" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content sm-preview-modal">
-            <div class="modal-header">
-                <h2 class="modal-title fs-5" id="smPreviewTitle">Preview Template</h2>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
-            </div>
-            <div class="modal-body text-center">
-                <div class="sm-modal-cover" id="smModalCover">
-                    <img id="smModalImage" src="{{ asset('image/undangan/floral-romance.webp') }}" alt="Preview Floral Romance" width="480" height="300">
-                </div>
-                <p class="sm-preview-note">Ini contoh ilustrasi desain. Preview undangan interaktif akan dibuat pada tahap berikutnya.</p>
-                <a href="{{ route('undangan.detail', 'floral-romance') }}" id="smModalDetail" class="sm-catalog-button sm-catalog-button-navy">Lihat Detail Template <span aria-hidden="true">→</span></a>
-            </div>
-        </div>
-    </div>
-</div>
 @endsection
 
 @push('styles')

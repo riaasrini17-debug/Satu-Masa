@@ -1,118 +1,156 @@
 
-document.addEventListener('DOMContentLoaded', function () {
-    const search = document.getElementById('smSearchTemplate');
-    const sort = document.getElementById('smSortTemplate');
-    const grid = document.getElementById('smCatalogGrid');
-    const cards = Array.from(
-        document.querySelectorAll('.sm-catalog-item')
+// =====================================================
+// SATUMASA - UNDANGAN DIGITAL
+// Filter, Search, Sorting, dan Lihat Semua Template
+// =====================================================
+
+(() => {
+    const root = document.querySelector('.sm-catalog-page');
+
+    if (!root) return;
+
+    const grid = root.querySelector('#smCatalogGrid');
+    const search = root.querySelector('#smSearchTemplate');
+    const sort = root.querySelector('#smCatalogSort');
+
+    if (!grid || !search || !sort) return;
+
+    const items = Array.from(
+        grid.querySelectorAll('.sm-catalog-item')
     );
-    const buttons = document.querySelectorAll('.sm-filter-btn');
-    const count = document.getElementById('smTemplateCount');
-    const empty = document.getElementById('smCatalogEmpty');
-    const reset = document.getElementById('smResetSearch');
 
-    if (!search || !sort || !grid) return;
+    const filters = Array.from(
+        root.querySelectorAll('.sm-filter-btn')
+    );
 
-    let activeCategory = 'semua';
+    const count = root.querySelector('#smTemplateCount');
+    const empty = root.querySelector('#smCatalogEmpty');
+    const more = root.querySelector('#smShowAll');
 
-    function updateCatalog() {
-        const keyword = search.value.toLowerCase().trim();
-        const selectedSort = sort.value;
-        let visibleCount = 0;
+    let category = 'semua';
+    let expanded = false;
 
-        cards.forEach((card) => {
+    // Normalisasi kategori
+    function normalize(value) {
+        return String(value || '')
+            .toLowerCase()
+            .trim()
+            .replace(/\s+/g, '-')
+            .replace(/^acara-sekolah$/, 'sekolah');
+    }
+
+    // Menampilkan template
+    function render() {
+        const query = search.value.toLowerCase().trim();
+        const ordered = [...items];
+
+        // Urutkan harga terendah
+        if (sort.value === 'low') {
+            ordered.sort((a, b) =>
+                Number(a.dataset.price) -
+                Number(b.dataset.price)
+            );
+        }
+
+        // Urutkan harga tertinggi
+        if (sort.value === 'high') {
+            ordered.sort((a, b) =>
+                Number(b.dataset.price) -
+                Number(a.dataset.price)
+            );
+        }
+
+        // Urutkan berdasarkan nama
+        if (sort.value === 'name') {
+            ordered.sort((a, b) =>
+                a.dataset.name.localeCompare(
+                    b.dataset.name, 'id'
+                )
+            );
+        }
+
+        let matches = 0;
+
+        const limit =
+            expanded || query || category !== 'semua'
+                ? Infinity
+                : 5;
+
+        ordered.forEach(item => {
+            grid.append(item);
+
             const matchCategory =
-                activeCategory === 'semua' ||
-                card.dataset.category === activeCategory;
+                category === 'semua' ||
+                normalize(item.dataset.category) === category;
 
             const matchSearch =
-                card.dataset.name.includes(keyword);
+                item.dataset.name.includes(query);
 
-            const show = matchCategory && matchSearch;
+            const match = matchCategory && matchSearch;
 
-            card.classList.toggle('d-none', !show);
+            if (match) matches++;
 
-            if (show) visibleCount++;
+            item.hidden = !match || matches > limit;
         });
 
-        const sorted = [...cards];
+        count.textContent = `${matches} template ditemukan`;
 
-        sorted.sort((a, b) => {
-            if (selectedSort === 'lowest') {
-                return Number(a.dataset.price) -
-                       Number(b.dataset.price);
-            }
+        empty.classList.toggle('d-none', matches !== 0);
 
-            if (selectedSort === 'highest') {
-                return Number(b.dataset.price) -
-                       Number(a.dataset.price);
-            }
-
-            if (selectedSort === 'name') {
-                return a.dataset.name.localeCompare(b.dataset.name);
-            }
-
-            return 0;
-        });
-
-        sorted.forEach((card) => grid.appendChild(card));
-
-        count.textContent = visibleCount + ' template ditemukan';
-        empty.classList.toggle('d-none', visibleCount !== 0);
+        more.hidden = matches <= limit;
     }
 
-    buttons.forEach((button) => {
-        button.addEventListener('click', function () {
-            buttons.forEach((item) =>
-                item.classList.remove('active')
-            );
+    // Filter kategori
+    function selectCategory(value) {
+        category = value;
+        expanded = false;
 
-            this.classList.add('active');
-            activeCategory = this.dataset.category;
-            updateCatalog();
-        });
-    });
+        filters.forEach(button => {
+            const active =
+                button.dataset.category === value;
 
-    search.addEventListener('input', updateCatalog);
-    sort.addEventListener('change', updateCatalog);
+            button.classList.toggle('active', active);
 
-    reset.addEventListener('click', function () {
-        search.value = '';
-        sort.value = 'default';
-        activeCategory = 'semua';
-
-        buttons.forEach((button) => {
-            button.classList.toggle(
-                'active',
-                button.dataset.category === 'semua'
+            button.setAttribute(
+                'aria-pressed',
+                String(active)
             );
         });
 
-        updateCatalog();
-    });
-
-    const previewModal = document.getElementById('smTemplatePreview');
-
-    if (previewModal) {
-        previewModal.addEventListener('show.bs.modal', function (event) {
-            const trigger = event.relatedTarget;
-            if (!trigger) return;
-
-            const name = trigger.dataset.template;
-            const label = trigger.dataset.label;
-            const code = trigger.dataset.code;
-            const style = trigger.dataset.style;
-
-            document.getElementById('smPreviewTitle').textContent =
-                'Preview - ' + name;
-
-            document.getElementById('smModalLabel').textContent = label;
-            document.getElementById('smModalCode').textContent = code;
-
-            document.getElementById('smModalCover').className =
-                'sm-modal-cover sm-cover-' + style;
-        });
+        render();
     }
 
-    updateCatalog();
-});
+    // Event filter kategori
+    filters.forEach(button => {
+        button.addEventListener('click', () => {
+            selectCategory(button.dataset.category);
+        });
+    });
+
+    // Event pencarian
+    search.addEventListener('input', () => {
+        expanded = false;
+        render();
+    });
+
+    // Event sorting
+    sort.addEventListener('change', render);
+
+    // Tombol lihat semua template
+    more.addEventListener('click', () => {
+        expanded = true;
+        render();
+    });
+
+    // Reset pencarian
+    root.querySelector('#smResetSearch')
+        .addEventListener('click', () => {
+            search.value = '';
+            sort.value = 'default';
+            selectCategory('semua');
+        });
+
+    // Tampilan awal
+    render();
+
+})();
