@@ -1,202 +1,128 @@
 @extends('layouts.app')
-
 @section('title', 'Photobooth | SatuMasa')
-@section('description', 'Temukan layanan Photobooth Stand, Studio, dan Keliling dari SatuMasa untuk momen istimewamu.')
-
+@section('description', 'Layanan photobooth Stand, Studio dan Keliling dari SatuMasa.')
 @section('content')
 @php
-    // Tetap kompatibel dengan config/satumasa.php dari revisi Home.
-    // Nomor WA diisi di .env: SATUMASA_WHATSAPP_NUMBER=628xxxxxxxxxx
-    $pbWaNumber = preg_replace('/\D+/', '', (string) config('satumasa.whatsapp_number', ''));
-    $pbWhatsapp = function (string $message) use ($pbWaNumber): ?string {
-        return $pbWaNumber !== '' ? 'https://wa.me/' . $pbWaNumber . '?text=' . rawurlencode($message) : null;
-    };
-
-    $pbServices = [
-        ['type' => 'stand', 'title' => 'Stand Photobooth', 'short' => 'Praktis dan fleksibel, cocok untuk berbagai acara.', 'image' => 'stand-photobooth.webp', 'icon' => 'bi-shop-window',
-            'detail' => 'Konsep photobooth dengan titik foto khusus di venue. Cocok untuk pesta, pernikahan, dan event yang ingin menyediakan area foto untuk tamu.',
-            'benefits' => ['Area foto khusus di venue', 'Backdrop sesuai konsep yang dipilih', 'Pilihan properti foto', 'Opsi cetak sesuai paket']],
-        ['type' => 'studio', 'title' => 'Studio Photobooth', 'short' => 'Pengalaman foto dengan pencahayaan yang lebih terkontrol.', 'image' => 'studio-photobooth.webp', 'icon' => 'bi-camera',
-            'detail' => 'Pengalaman berfoto dengan konsep studio dan pencahayaan lebih terarah untuk hasil potret yang rapi.',
-            'benefits' => ['Area foto studio', 'Pengaturan pencahayaan', 'Pilihan background', 'Sesi foto sesuai paket']],
-        ['type' => 'keliling', 'title' => 'Photobooth Keliling', 'short' => 'Lebih dekat dengan tamu di berbagai sudut acara.', 'image' => 'keliling-photobooth.webp', 'icon' => 'bi-truck',
-            'detail' => 'Photobooth yang lebih fleksibel untuk berinteraksi dengan tamu di lokasi acara, tanpa bergantung pada satu spot foto.',
-            'benefits' => ['Konsep foto yang fleksibel', 'Interaksi langsung dengan tamu', 'Cocok untuk acara yang ramai', 'Pilihan hasil foto sesuai paket']],
+    $wa = preg_replace('/\D+/', '', (string) config('satumasa.whatsapp_number', ''));
+    $waLink = fn($message) => $wa ? 'https://wa.me/'.$wa.'?text='.rawurlencode($message) : null;
+    $features = [
+        ['lightning-charge','Hasil Instan','Foto langsung jadi dalam hitungan detik.'],
+        ['printer','Print di Tempat','Cetak foto sesuai paket.'],
+        ['images','Unggah ke Galeri','Akses hasil foto melalui link atau QR.'],
+        ['pencil','Custom Template','Sesuaikan frame, warna, logo dan teks.'],
+        ['emoji-smile','Atribut & Properti','Properti seru sesuai tema acara.'],
+        ['people','Operator Profesional','Pendampingan selama acara.'],
     ];
-
-    // Nominal dan fasilitas ini adalah contoh sesuai gambar referensi, bukan penawaran resmi.
-    $pbPackages = [
-        ['name' => 'Paket Basic', 'price' => 1250000, 'image' => 'paket-basic.webp', 'featured' => false,
-            'features' => ['Photobooth Stand', 'Backdrop standar', 'Properti foto', 'Cetak foto (±100 lembar)']],
-        ['name' => 'Paket Premium', 'price' => 2000000, 'image' => 'paket-premium.webp', 'featured' => true,
-            'features' => ['Photobooth Stand / Studio', 'Backdrop tematik premium', 'Properti foto lengkap', 'Cetak foto (±200 lembar)', 'Desain frame custom']],
-        ['name' => 'Paket Exclusive', 'price' => 3500000, 'image' => 'paket-exclusive.webp', 'featured' => false,
-            'features' => ['Pilihan Stand / Studio / Keliling', 'Backdrop premium & custom', 'Properti foto lengkap', 'Cetak foto (±300 lembar)', 'Desain frame custom']],
+    $frames = [
+        ['floral','Pernikahan','Floral Wedding'], ['graduation','Wisuda','Graduation'],
+        ['birthday','Ulang Tahun','Birthday Party'], ['corporate','Corporate','Company Gathering'],
+        ['friends','Lainnya','Best Friends'],
+    ];
+    // Harga dan fasilitas contoh dari desain, bukan tarif resmi.
+    $packages = [
+        ['Stand Frame',750000,'stand-blue',['Setup photobooth standar','Backdrop & frame','Foto digital (QR download)','Operator selama acara']],
+        ['Studio',1250000,'studio-blue',['Pencahayaan studio','Background custom','Foto digital & cetak (hingga 200 lembar)','Operator & perlengkapan']],
+        ['Keliling',1750000,'keliling-blue',['Photobooth mobile','Kamera + iPad + live print','Cetak foto (hingga 300 lembar)','Galeri foto digital']],
+    ];
+    $steps = [
+        ['whatsapp','Konsultasi & Pilih Paket','Hubungi kami dan pilih paket yang sesuai.'],
+        ['calendar-event','Tentukan Detail Acara','Informasikan tanggal, lokasi dan tema acara.'],
+        ['check-circle','Konfirmasi & Pembayaran','Konfirmasi pemesanan dan pembayaran.'],
+        ['camera','Nikmati Acara','Tim menyiapkan photobooth di lokasi acara.'],
     ];
 @endphp
-
-<div class="sm-pb-page">
-
-    {{-- 1. HERO --}}
-    <section class="sm-pb-hero" aria-labelledby="smPbTitle">
+<div class="sm-pb-page" id="pbPage" data-wa="{{ $wa }}">
+    <section class="sm-pb-hero">
         <div class="container sm-container sm-pb-hero-grid">
             <div class="sm-pb-hero-copy">
-                <span class="sm-pb-eyebrow"><i class="bi bi-stars" aria-hidden="true"></i> Layanan Photobooth</span>
-                <h1 id="smPbTitle">Abadikan Keseruan Acaramu dengan <span>Photobooth SatuMasa.</span></h1>
-                <p>Lengkapi momen spesialmu dengan pengalaman foto yang seru, interaktif, dan berkesan bersama orang-orang terdekat.</p>
+                <span class="sm-pb-eyebrow"><i class="bi bi-camera"></i> Photobooth</span>
+                <h1>Abadikan Momen Spesial dengan Photobooth <span>♡</span></h1>
+                <p>Hadirkan keseruan di acara pernikahan, ulang tahun, wisuda, gathering, dan berbagai acara lainnya dengan layanan photobooth yang modern, interaktif, dan bisa disesuaikan dengan tema acaramu.</p>
                 <div class="sm-pb-hero-actions">
-                    <a href="#paket-photobooth" class="sm-pb-button sm-pb-button-navy">
-                        <i class="bi bi-grid-1x2" aria-hidden="true"></i> Lihat Paket Photobooth <span aria-hidden="true">→</span>
-                    </a>
-                    <a href="#konsultasi-photobooth" class="sm-pb-button sm-pb-button-outline">
-                        <i class="bi bi-calendar-event" aria-hidden="true"></i> Konsultasi Acara <span aria-hidden="true">→</span>
-                    </a>
+                    <a class="sm-pb-button sm-pb-button-navy" href="#paket-photobooth">Lihat Paket <i class="bi bi-chevron-right"></i></a>
+                    <a class="sm-pb-button sm-pb-button-outline" href="{{ $waLink('Halo SatuMasa, saya ingin konsultasi photobooth.') ?? '#konsultasi-photobooth' }}"><i class="bi bi-whatsapp"></i> Konsultasi Gratis</a>
                 </div>
             </div>
-            <div class="sm-pb-hero-visual">
-                <img src="{{ asset('image/photobooth/hero-photobooth.webp') }}"
-                     alt="Ilustrasi booth bunga pastel, kamera, dan cetakan foto SatuMasa"
-                     width="1108" height="648" fetchpriority="high">
-            </div>
+            <img class="sm-pb-hero-art" src="{{ asset('image/photobooth/hero-blue.webp') }}" alt="Photobooth dengan tirai biru dan contoh strip foto" fetchpriority="high">
         </div>
     </section>
-
-    {{-- 2. LAYANAN UTAMA --}}
-    <section class="sm-pb-section sm-pb-services" id="layanan-photobooth" aria-labelledby="smPbServicesTitle">
+    <section class="sm-pb-section" aria-labelledby="pbFeatures">
         <div class="container sm-container">
-            <div class="sm-pb-section-head">
-                <span class="sm-pb-eyebrow">Pilih Layanan</span>
-                <h2 id="smPbServicesTitle">Jenis Photobooth Sesuai <span>Kebutuhan Acaramu</span></h2>
-                <p>Pilih konsep photobooth yang paling cocok untuk venue, jumlah tamu, dan suasana acaramu.</p>
-            </div>
-            <div class="sm-pb-service-grid">
-                @foreach ($pbServices as $service)
-                    <article class="sm-pb-service-card sm-pb-service-card--{{ $service['type'] }}">
-                        <div class="sm-pb-service-image">
-                            <img src="{{ asset('image/photobooth/' . $service['image']) }}"
-                                 alt="Ilustrasi {{ $service['title'] }}"
-                                 width="568" height="202" loading="lazy">
-                        </div>
-                        <div class="sm-pb-service-info">
-                            <div class="sm-pb-service-icon"><i class="bi {{ $service['icon'] }}" aria-hidden="true"></i></div>
-                            <h3>{{ $service['title'] }}</h3>
-                            <p>{{ $service['short'] }}</p>
-                            <button class="sm-pb-detail-link" type="button"
-                                    data-bs-toggle="modal" data-bs-target="#smPbServiceModal"
-                                    data-service="{{ $service['type'] }}">
-                                Lihat Detail <span aria-hidden="true">→</span>
-                            </button>
-                        </div>
-                    </article>
+            <div class="sm-pb-section-head"><h2 id="pbFeatures">Fitur Unggulan Photobooth</h2><p>Nikmati berbagai fitur interaktif untuk membuat acara kamu semakin berkesan.</p></div>
+            <div class="pb-features">
+                @foreach($features as [$icon,$title,$desc])
+                    <article><i class="bi bi-{{ $icon }}"></i><h3>{{ $title }}</h3><p>{{ $desc }}</p></article>
                 @endforeach
             </div>
         </div>
     </section>
-
-    {{-- 3. PAKET FAVORIT --}}
-    <section class="sm-pb-section sm-pb-packages" id="paket-photobooth" aria-labelledby="smPbPackageTitle">
+    <section class="sm-pb-section" id="template-photobooth">
         <div class="container sm-container">
-            <div class="sm-pb-package-shell">
-                <div class="sm-pb-packages-head">
-                    <div>
-                        <span class="sm-pb-eyebrow">Paket Favorit</span>
-                        <h2 id="smPbPackageTitle">Paket Photobooth <span>Paling Diminati</span></h2>
-                        <p>Bandingkan pilihan paket untuk menyesuaikan kebutuhan acaramu.</p>
-                    </div>
-                    <a href="{{ route('harga') }}" class="sm-pb-button sm-pb-button-outline sm-pb-all-packages">
-                        Lihat Semua Paket <span aria-hidden="true">→</span>
-                    </a>
-                </div>
-
-                <div class="sm-pb-package-grid">
-                    @foreach ($pbPackages as $package)
-                        <article class="sm-pb-package-card {{ $package['featured'] ? 'sm-pb-package-card--popular' : '' }}">
-                            @if ($package['featured'])
-                                <span class="sm-pb-popular-tag"><i class="bi bi-stars" aria-hidden="true"></i> Paling Populer</span>
-                            @endif
-                            <img src="{{ asset('image/photobooth/' . $package['image']) }}"
-                                 alt="Ilustrasi {{ $package['name'] }}" width="206" height="316" loading="lazy">
-                            <div class="sm-pb-package-body">
-                                <h3>{{ $package['name'] }}</h3>
-                                <strong class="sm-pb-package-price">Rp {{ number_format($package['price'], 0, ',', '.') }}</strong>
-                                <ul>
-                                    @foreach ($package['features'] as $feature)
-                                        <li>{{ $feature }}</li>
-                                    @endforeach
-                                </ul>
-                            </div>
-                        </article>
+            <div class="sm-pb-section-head"><h2>Template Photobooth</h2><p>Pilih desain favoritmu atau buat desain sendiri sesuai tema acara.</p></div>
+            <div class="pb-filters" role="group" aria-label="Kategori template">
+                @foreach(['Semua','Pernikahan','Ulang Tahun','Wisuda','Acara Sekolah','Corporate','Lainnya'] as $cat)
+                    <button type="button" data-filter="{{ $cat }}" class="{{ $loop->first ? 'active' : '' }}" aria-pressed="{{ $loop->first ? 'true' : 'false' }}">{{ $cat }}</button>
+                @endforeach
+            </div>
+            <div class="pb-template-layout">
+                <div class="pb-frames" id="pbFrames">
+                    @foreach($frames as [$key,$cat,$title])
+                        <button type="button" class="pb-frame" data-category="{{ $cat }}" data-frame="{{ $key }}" data-title="{{ $title }}">
+                            <img src="{{ asset('image/photobooth/frame-'.$key.'.webp') }}" alt="{{ $title }}" loading="lazy"><span>{{ $title }}</span>
+                        </button>
                     @endforeach
+                    <p id="pbEmpty" hidden>Belum ada template kategori ini. Kamu bisa membuat desain custom.</p>
                 </div>
-                <p class="sm-pb-price-note">*Harga, jumlah cetakan, dan fasilitas di atas masih contoh desain. Paket resmi mengikuti penawaran SatuMasa.</p>
+                <aside class="pb-custom-call"><h3>Buat Template Sesuai Keinginanmu!</h3><p>Atur warna, layout foto, teks, logo dan dekorasi sesuai tema acaramu.</p><button type="button" class="sm-pb-button sm-pb-button-outline" id="pbCustom"><i class="bi bi-pencil"></i> Custom Template Sekarang</button></aside>
             </div>
         </div>
     </section>
-
-    {{-- 4. KEUNGGULAN --}}
-    <section class="sm-pb-section sm-pb-benefits" aria-label="Keunggulan layanan SatuMasa Photobooth">
+    <section class="sm-pb-section" id="paket-photobooth">
         <div class="container sm-container">
-            <div class="sm-pb-benefit-grid">
-                <div class="sm-pb-benefit"><span><i class="bi bi-camera" aria-hidden="true"></i></span><div><h3>Hasil Foto Berkualitas</h3><p>Pengalaman foto yang rapi dan menyenangkan.</p></div></div>
-                <div class="sm-pb-benefit"><span><i class="bi bi-star" aria-hidden="true"></i></span><div><h3>Konsep Fleksibel</h3><p>Sesuaikan konsep dengan tema acaramu.</p></div></div>
-                <div class="sm-pb-benefit"><span><i class="bi bi-lightning-charge" aria-hidden="true"></i></span><div><h3>Layanan Praktis</h3><p>Diskusikan kebutuhan acara lebih mudah.</p></div></div>
-                <div class="sm-pb-benefit"><span><i class="bi bi-heart" aria-hidden="true"></i></span><div><h3>Pengalaman Berkesan</h3><p>Ciptakan kenangan seru bersama tamu.</p></div></div>
+            <div class="sm-pb-section-head"><h2>Pilihan Paket Photobooth</h2><p>Pilih paket sesuai kebutuhan dan skala acaramu.</p></div>
+            <div class="sm-pb-package-grid">
+                @foreach($packages as [$name,$price,$image,$items])
+                    <article class="sm-pb-package-card {{ $loop->index === 1 ? 'popular' : '' }}">
+                        @if($loop->index === 1)<span class="pb-popular">Paket Rekomendasi</span>@endif
+                        <img src="{{ asset('image/photobooth/'.$image.'.webp') }}" alt="{{ $name }}" loading="lazy">
+                        <div class="sm-pb-package-body"><h3>{{ $name }}</h3><strong>Rp {{ number_format($price,0,',','.') }} <small>/ acara</small></strong><ul>@foreach($items as $item)<li><i class="bi bi-check-lg"></i> {{ $item }}</li>@endforeach</ul>
+                            <a class="sm-pb-button {{ $loop->index === 1 ? 'sm-pb-button-navy' : 'sm-pb-button-outline' }}" href="{{ $waLink('Halo SatuMasa, saya tertarik paket Photobooth '.$name) ?? '#konsultasi-photobooth' }}">Pilih Paket <i class="bi bi-chevron-right"></i></a>
+                        </div>
+                    </article>
+                @endforeach
             </div>
+            <p class="pb-note">Harga dan fasilitas merupakan contoh desain, belum menjadi penawaran resmi.</p>
         </div>
     </section>
-
-    {{-- 5. KONSULTASI TANPA CTA BESAR ALA COMPANY PROFILE --}}
-    <section class="sm-pb-consultation" id="konsultasi-photobooth" aria-labelledby="smPbConsultTitle">
-        <div class="container sm-container">
-            <div class="sm-pb-consultation-inner">
-                <img class="sm-pb-consultation-art" src="{{ asset('image/photobooth/banner-photobooth.webp') }}"
-                     alt="Contoh hasil cetak foto photobooth" width="584" height="332" loading="lazy">
-                <div class="sm-pb-consultation-copy">
-                    <h2 id="smPbConsultTitle">Siap Hadirkan <span>Photobooth</span> di Acaramu?</h2>
-                    <p>Konsultasikan pilihan layanan, tanggal, lokasi, dan kebutuhan acaramu bersama SatuMasa.</p>
-                </div>
-                <div class="sm-pb-consultation-action">
-                    @if ($pbWhatsapp('Halo SatuMasa, saya ingin konsultasi layanan photobooth untuk acara saya.'))
-                        <a href="{{ $pbWhatsapp('Halo SatuMasa, saya ingin konsultasi layanan photobooth untuk acara saya.') }}"
-                           target="_blank" rel="noopener noreferrer" class="sm-pb-button sm-pb-button-navy">
-                            <i class="bi bi-whatsapp" aria-hidden="true"></i> Hubungi WhatsApp <span aria-hidden="true">→</span>
-                        </a>
-                    @else
-                        <span class="sm-pb-button sm-pb-button-navy sm-pb-button-disabled" aria-disabled="true" title="Nomor WhatsApp resmi SatuMasa belum diatur">
-                            <i class="bi bi-whatsapp" aria-hidden="true"></i> Hubungi WhatsApp
-                        </span>
-                    @endif
-                </div>
+    <section class="sm-pb-section"><div class="container sm-container"><div class="sm-pb-section-head"><h2>Cara Pesan Photobooth</h2><p>Proses pemesanan yang mudah, cepat, dan praktis.</p></div><div class="pb-steps">@foreach($steps as [$icon,$title,$desc])<article><b>{{ $loop->iteration }}</b><i class="bi bi-{{ $icon }}"></i><h3>{{ $title }}</h3><p>{{ $desc }}</p></article>@endforeach</div></div></section>
+    <section class="sm-pb-section" id="konsultasi-photobooth"><div class="container sm-container"><div class="pb-cta"><i class="bi bi-camera"></i><div><h2>Wujudkan Photobooth Impianmu Sekarang!</h2><p>Pilih paket, tentukan template, atau custom desain sesuai tema acaramu.</p></div>@if($wa)<a class="sm-pb-button sm-pb-button-navy" href="{{ $waLink('Halo SatuMasa, saya ingin konsultasi photobooth.') }}"><i class="bi bi-whatsapp"></i> Hubungi Kami Sekarang</a>@else<button disabled class="sm-pb-button sm-pb-button-navy">WhatsApp belum diatur</button>@endif</div></div></section>
+    <dialog id="pbEditor" class="pb-editor"><div class="pb-editor-head"><h2>Custom Template Photobooth</h2><button type="button" id="pbClose" aria-label="Tutup"><i class="bi bi-x-lg"></i></button></div><div class="pb-editor-grid"><div><label>Judul acara<input id="pbText" value="Momen Spesial" maxlength="60"></label><label>Warna frame<input type="color" id="pbColor" value="#d9eaff"></label><label>Layout foto<select id="pbLayout"><option value="3">3 foto vertikal</option><option value="2">2 foto vertikal</option><option value="4">4 foto (grid)</option></select></label><fieldset class="pb-photo-fields">
+    <legend>Foto contoh</legend>
+    @for ($i = 1; $i <= 4; $i++)
+        <div class="pb-photo-slot" data-photo-slot @if($i > 3) hidden @endif>
+            <label for="pbPhoto{{ $i }}">Foto {{ $i }}</label>
+            <input type="file" id="pbPhoto{{ $i }}" accept="image/*">
+            <div class="pb-photo-actions">
+                <small data-status aria-live="polite">Belum ada foto</small>
+                <button type="button" data-remove disabled><i class="bi bi-trash"></i> Hapus</button>
             </div>
         </div>
-    </section>
-
-    {{-- MODAL DETAIL LAYANAN --}}
-    <div class="modal fade" id="smPbServiceModal" tabindex="-1" aria-labelledby="smPbModalTitle" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content sm-pb-modal">
-                <div class="modal-header">
-                    <h2 class="modal-title" id="smPbModalTitle">Detail Layanan Photobooth</h2>
-                    <button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Tutup"></button>
-                </div>
-                <div class="modal-body">
-                    <img id="smPbModalImage" src="{{ asset('image/photobooth/stand-photobooth.webp') }}" alt="Contoh photobooth" width="568" height="202">
-                    <p id="smPbModalDescription"></p>
-                    <h3>Yang bisa kamu pertimbangkan</h3>
-                    <ul id="smPbModalBenefits"></ul>
-                    <p class="sm-pb-modal-note">Detail fasilitas dan ketersediaan mengikuti paket yang disepakati.</p>
-                </div>
-                <div class="modal-footer"><button type="button" class="sm-pb-button sm-pb-button-navy" id="smPbGoPackages" data-bs-dismiss="modal">Lihat Pilihan Paket →</button></div>
-            </div>
-        </div>
+    @endfor
+</fieldset>
+<div class="pb-photo-slot">
+    <label for="pbLogo">Logo (opsional)</label>
+    <input type="file" id="pbLogo" accept="image/*">
+    <div class="pb-photo-actions">
+        <small id="pbLogoStatus" aria-live="polite">Belum ada logo</small>
+        <button type="button" id="pbRemoveLogo" disabled><i class="bi bi-trash"></i> Hapus logo</button>
     </div>
 </div>
+<button type="button" id="pbResetPhotos" class="sm-pb-button sm-pb-button-outline">Hapus semua foto &amp; logo</button><label>Dekorasi<select id="pbDecor"><option value="">Minimal</option><option value="♡">Hati</option><option value="✦">Bintang</option><option value="❀">Bunga</option></select></label><p class="pb-note">Preview lokal. Foto tidak diunggah ke server.</p><button class="sm-pb-button sm-pb-button-navy" type="button" id="pbSave">Simpan PNG</button></div><div class="pb-preview"><canvas id="pbCanvas" width="600" height="1000" aria-label="Preview frame custom"></canvas><img id="pbOriginal" hidden alt="Referensi template pilihan"></div></div></dialog>
+</div>
 @endsection
-
 @push('styles')
 <link rel="stylesheet" href="{{ asset('css/photobooth.css') }}">
 @endpush
-
 @push('scripts')
 <script src="{{ asset('js/photobooth.js') }}" defer></script>
 @endpush
