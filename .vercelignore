@@ -1,0 +1,16 @@
+.env
+.env.*
+.git
+node_modules
+vendor
+public/hot
+public/storage
+storage/logs/*
+storage/framework/sessions/*
+storage/framework/views/*
+storage/framework/cache/*
+database/*.sqlite*
+tests
+.npmrc
+AGENTS.md
+CLAUDE.md
