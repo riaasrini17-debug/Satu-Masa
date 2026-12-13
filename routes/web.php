@@ -1,7 +1,7 @@
-
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\InvitationTemplateController;
 
 // HOME
 Route::get('/', function () {
@@ -10,27 +10,17 @@ Route::get('/', function () {
 
 
 // UNDANGAN DIGITAL
-Route::get('/undangan-digital', function () {
-    return view('pages.undangan', [
-        'templates' => config('satumasa_template', []),
-    ]);
-})->name('undangan');
+Route::get('/undangan-digital', [
+    InvitationTemplateController::class,
+    'index'
+])->name('undangan');
 
 
 // DETAIL UNDANGAN DIGITAL
-Route::get('/undangan-digital/{slug}', function (string $slug) {
-
-    $templates = collect(config('satumasa_template', []))
-        ->keyBy('id');
-
-    abort_unless($templates->has($slug), 404);
-
-    return view('pages.detail-undangan', [
-        'template' => $templates->get($slug),
-        'templates' => $templates->values(),
-    ]);
-
-})->name('undangan.detail');
+Route::get('/undangan-digital/{slug}', [
+    InvitationTemplateController::class,
+    'show'
+])->name('undangan.detail');
 
 
 // PHOTOBOOTH

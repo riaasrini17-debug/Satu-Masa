@@ -5,7 +5,7 @@
 
 @php
 
-    $cover = asset('image/undangan/' . $template['image']);
+    $cover = $template['image_url'];
 
     $wa = preg_replace(
         '/\D+/',
@@ -14,9 +14,7 @@
     );
 
     // Mengambil seluruh data template
-    $allTemplates = collect(
-        $templates ?? config('satumasa_template', [])
-    );
+    $allTemplates = collect($templates ?? []);
 
     // Rekomendasi template selain yang sedang dibuka
     $related = $allTemplates
@@ -90,7 +88,7 @@
                class="sd-related-card">
 
                 <img
-                    src="{{ asset('image/undangan/' . $item['image']) }}"
+                    src="{{ $item['image_url'] }}"
                     alt="{{ $item['name'] }}"
                     loading="lazy"
                 >

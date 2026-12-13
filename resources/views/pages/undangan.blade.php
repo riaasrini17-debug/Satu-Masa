@@ -6,7 +6,7 @@
 @section('content')
 @php
     // Katalog dan route detail memakai config/satumasa_templates.php.
-    $templates = $templates ?? config('satumasa_templates', []);
+    $templates = $templates ?? [];
 
     // Nomor WhatsApp tidak ditebak. Isi SATUMASA_WHATSAPP_NUMBER di .env jika sudah tersedia.
     $waNumber = preg_replace('/\D+/', '', (string) config('satumasa.whatsapp_number', ''));
@@ -59,7 +59,16 @@
             <div class="sm-catalog-heading"><h2 id="smTemplateHeading">Pilih Template Undangan</h2><p>Temukan berbagai pilihan template sesuai tema acaramu.</p></div>
             <div class="sm-catalog-toolbar">
                 <div class="sm-catalog-filters" role="group" aria-label="Filter kategori undangan">
-                    @foreach (['semua'=>'Semua','pernikahan'=>'Pernikahan','ulang-tahun'=>'Ulang Tahun','wisuda'=>'Wisuda','sekolah'=>'Acara Sekolah','corporate'=>'Corporate','lamaran'=>'Lamaran'] as $key=>$label)
+                    @foreach ([
+                        'semua' => 'Semua',
+                        'pernikahan' => 'Pernikahan',
+                        'ulang-tahun' => 'Ulang Tahun',
+                        'wisuda' => 'Wisuda',
+                        'sekolah' => 'Acara Sekolah',
+                        'corporate' => 'Corporate',
+                        'lamaran' => 'Lamaran',
+                        'lainnya' => 'Lainnya'
+                    ] as $key => $label)
                         <button type="button" class="sm-filter-btn {{ $key === 'semua' ? 'active' : '' }}" data-category="{{ $key }}" aria-pressed="{{ $key === 'semua' ? 'true' : 'false' }}">{{ $label }}</button>
                     @endforeach
                 </div>
@@ -75,7 +84,7 @@
                          data-price="{{ $template['price'] }}">
                         <article class="sm-catalog-card">
                             <a class="sm-catalog-cover" href="{{ route('undangan.detail', $template['id']) }}">
-                                <img src="{{ asset('image/undangan/' . $template['image']) }}"
+                                <img src="{{ $template['image_url'] }}"
                                      alt="Desain {{ $template['name'] }} untuk {{ $template['category'] }}"
                                      width="480" height="300" loading="lazy">
                             </a>
